@@ -37,6 +37,8 @@ internal partial class AttributeFilter
         // Note that RequiredMemberAttribute class is public only since NET7, so we have to add it here,
         // otherwise ShouldIncludeAttribute method will filter it out.
         "System.Runtime.CompilerServices.RequiredMemberAttribute",
+        // Overload resolution priority
+        "System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute",
         // Platform attributes
         "System.Runtime.Versioning.SupportedOSPlatformAttribute",
         "System.Runtime.Versioning.UnsupportedOSPlatformAttribute",

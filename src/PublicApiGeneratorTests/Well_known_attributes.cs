@@ -1,10 +1,27 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using PublicApiGeneratorTests.Examples;
 
 namespace PublicApiGeneratorTests
 {
     public class Well_known_attributes : ApiGeneratorTestsBase
     {
+        [Fact]
+        public void OverloadResolutionPriorityAttribute()
+        {
+            AssertPublicApi<ClassWithOverloadResolutionPriority>("""
+namespace PublicApiGeneratorTests.Examples
+{
+    public class ClassWithOverloadResolutionPriority
+    {
+        public ClassWithOverloadResolutionPriority(int value) { }
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public ClassWithOverloadResolutionPriority(long value) { }
+    }
+}
+""");
+        }
+
         [Fact]
         public void NotNullIfNotNullAttribute()
         {
@@ -32,6 +49,18 @@ namespace PublicApiGeneratorTests.Examples
 
     namespace Examples
     {
+        public class ClassWithOverloadResolutionPriority
+        {
+            public ClassWithOverloadResolutionPriority(int value)
+            {
+            }
+
+            [OverloadResolutionPriority(-1)]
+            public ClassWithOverloadResolutionPriority(long value)
+            {
+            }
+        }
+
         public class ClassWithInternalWellKnownAttributes
         {
             [AllowNull]
